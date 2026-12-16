@@ -1,25 +1,36 @@
-import { spotlight } from './effects/spotlight.js';
 import { tilt } from './effects/tilt.js';
 import { proximity } from './effects/proximity.js';
 import { initRipple } from './effects/ripple.js';
 import { initPress } from './effects/press.js';
 import { expandable } from './effects/expand.js';
+import { touchTilt } from './effects/touch-tilt.js';
 import { $, $$ } from './core/dom.js';
 
 /* ---------- global delegated effects ---------- */
 initRipple();
 initPress();
 
-/* ---------- hero spotlight ---------- */
-const hero = $('.hero');
-if (hero) spotlight(hero);
+/* ---------- nav: scrolled state ---------- */
+const navEl = $('#nav');
+if (navEl) {
+  const onScroll = () => navEl.classList.toggle('is-scrolled', window.scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* ---------- about: ID card drag-tilt ---------- */
+const idStage = $('#idcard-stage');
+const idCard = $('#idcard');
+if (idStage && idCard) touchTilt(idStage, idCard, { max: 16 });
 
 /* ---------- portfolio: tilt on each card ---------- */
-$$('.pcard').forEach((card) => tilt(card, { max: 10, scale: 1.04 }));
+$$('.pcard').forEach((card) => tilt(card, { max: 9, scale: 1.03 }));
 
-/* ---------- style cards: proximity glow ---------- */
-const stylesGrid = $('.styles__grid');
-if (stylesGrid) proximity(stylesGrid, $$('.style-card', stylesGrid), { radius: 240 });
+/* ---------- style rows + socials: proximity glow ---------- */
+const stylesList = $('.styles-list');
+if (stylesList) proximity(stylesList, $$('.style-row', stylesList), { radius: 220 });
+const socialsList = $('.socials');
+if (socialsList) proximity(socialsList, $$('.social', socialsList), { radius: 200 });
 
 /* ---------- mobile nav ---------- */
 const navToggle = $('.nav__toggle');
