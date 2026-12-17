@@ -37,7 +37,8 @@
 
 <!-- ══ HERO ══ -->
 <header class="hero" id="inicio">
-  <div class="hero__grid" aria-hidden="true"></div>
+  <canvas class="hero__field" id="hero-field" aria-hidden="true"></canvas>
+  <div class="hero__grid hero__spot" aria-hidden="true"></div>
   <div class="hero__wrap">
     <span class="eyebrow kicker hero__chip"><span>01</span> Tatuaje de autor · Cd. Juárez</span>
     <h1 class="hero__title">Yosef<span class="ln2 grad-text">.tattoo</span></h1>
@@ -46,9 +47,9 @@
       <a href="#reservar" class="btn btn--primary ripple press">Solicitar una cita</a>
       <a href="#portafolio" class="btn btn--ghost ripple press">Ver portafolio</a>
     </div>
-    <div class="hero__float hero__float--a" aria-hidden="true">✒</div>
-    <div class="hero__float hero__float--b" aria-hidden="true">◆</div>
-    <div class="hero__float hero__float--c" aria-hidden="true">⚓</div>
+    <div class="hero__float hero__float--a lit" aria-hidden="true">✒</div>
+    <div class="hero__float hero__float--b lit" aria-hidden="true">◆</div>
+    <div class="hero__float hero__float--c lit" aria-hidden="true">⚓</div>
   </div>
   <div class="hero__scroll">Desliza</div>
 </header>
@@ -83,17 +84,17 @@
 
       <div>
         <div class="idcard-stage" id="idcard-stage" tabindex="0" role="group" aria-label="Tarjeta de identidad de Yosef, inclinable">
-          <div class="idcard" id="idcard">
-            <div class="idcard__layer idcard__bg"></div>
-            <div class="idcard__layer idcard__ring"></div>
-            <div class="idcard__content">
+          <div class="idcard depth-card" id="idcard">
+            <div class="idcard__layer idcard__bg depth-l--1"></div>
+            <div class="idcard__layer idcard__ring depth-l--2"></div>
+            <div class="idcard__content depth-l--3">
               <div class="idcard__top"><span>ID · YSF</span><span>MX</span></div>
               <div class="idcard__mark">Y</div>
               <div class="idcard__name">Yosef</div>
               <div class="idcard__role">Tatuador</div>
               <div class="idcard__slogan">ARTE EN TU PIEL</div>
             </div>
-            <div class="idcard__layer idcard__glare"></div>
+            <div class="idcard__layer idcard__glare depth-l--4"></div>
           </div>
           <p class="idcard__caption">Arrastra para inclinar</p>
         </div>
@@ -121,6 +122,36 @@
       </div>
     </div>
     <p class="section-head__note" style="margin-bottom:1.5rem;">Imágenes de ejemplo — listas para sustituirse por fotografías reales del trabajo de Yosef.</p>
+
+    <div class="swipe-wrap">
+      <p class="swipe-wrap__label">Vista rápida — desliza</p>
+      <div class="swipe-stack" id="swipe-stack" tabindex="0" aria-label="Vista rápida del portafolio, desliza para pasar">
+        <div class="swipe-card" style="--hue:38;">
+          <span class="stamp stamp--l">NOPE</span><span class="stamp stamp--r">VER</span>
+          <img src="assets/IMG-20260621-WA0001.jpg" alt="Tatuaje fine line, ejemplo de referencia" loading="lazy" />
+          <span class="swipe-card__tag">Fine Line</span>
+        </div>
+        <div class="swipe-card" style="--hue:8;">
+          <span class="stamp stamp--l">NOPE</span><span class="stamp stamp--r">VER</span>
+          <img src="assets/IMG-20260621-WA0002.jpg" alt="Tatuaje tradicional, ejemplo de referencia" loading="lazy" />
+          <span class="swipe-card__tag">Tradicional</span>
+        </div>
+        <div class="swipe-card" style="--hue:30;">
+          <span class="stamp stamp--l">NOPE</span><span class="stamp stamp--r">VER</span>
+          <img src="assets/placeholder-blackwork.svg" alt="Tatuaje blackwork, ejemplo de referencia" loading="lazy" />
+          <span class="swipe-card__tag">Blackwork</span>
+        </div>
+        <div class="swipe-card" style="--hue:8;">
+          <span class="stamp stamp--l">NOPE</span><span class="stamp stamp--r">VER</span>
+          <img src="assets/IMG-20260621-WA0003.jpg" alt="Tatuaje tradicional, ejemplo de referencia" loading="lazy" />
+          <span class="swipe-card__tag">Tradicional</span>
+        </div>
+      </div>
+      <div class="swipe-controls">
+        <button class="btn btn--ghost btn--sm ripple press" id="swipe-prev" type="button">← Anterior</button>
+        <button class="btn btn--ghost btn--sm ripple press" id="swipe-next" type="button">Siguiente →</button>
+      </div>
+    </div>
 
     <div class="pgrid">
       <div class="pcard pcard--wide" data-style="fineline" style="--hue:38;">
@@ -197,12 +228,42 @@
       <p class="section-head__note">Estilos disponibles para personalizar — confirma con Yosef cuáles ofrece activamente.</p>
     </div>
     <div class="styles-list">
-      <div class="style-row prox"><span class="style-row__code">BW·01</span><span class="style-row__name">Blackwork</span><span class="style-row__where">Trazo sólido, alto contraste</span></div>
-      <div class="style-row prox"><span class="style-row__code">FL·02</span><span class="style-row__name">Fine Line</span><span class="style-row__where">Líneas delicadas, detalle preciso</span></div>
-      <div class="style-row prox"><span class="style-row__code">RL·03</span><span class="style-row__name">Realismo</span><span class="style-row__where">Sombreado y profundidad</span></div>
-      <div class="style-row prox"><span class="style-row__code">TR·04</span><span class="style-row__name">Tradicional</span><span class="style-row__where">Colores planos, contornos gruesos</span></div>
-      <div class="style-row prox"><span class="style-row__code">LT·05</span><span class="style-row__name">Lettering</span><span class="style-row__where">Tipografía y caligrafía a medida</span></div>
-      <div class="style-row prox"><span class="style-row__code">GE·06</span><span class="style-row__name">Geométrico</span><span class="style-row__where">Patrones y simetría construida</span></div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">BW·01</span><span class="style-row__name">Blackwork</span><span class="style-row__where">Trazo sólido, alto contraste</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">BW·01</span><p>Grandes áreas de tinta negra sólida, contraste duro, siluetas marcadas. Ideal para piezas con presencia fuerte.</p></div>
+        </div>
+      </div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">FL·02</span><span class="style-row__name">Fine Line</span><span class="style-row__where">Líneas delicadas, detalle preciso</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">FL·02</span><p>Trazo fino y continuo, detalle milimétrico. Funciona bien en piezas pequeñas y delicadas.</p></div>
+        </div>
+      </div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">RL·03</span><span class="style-row__name">Realismo</span><span class="style-row__where">Sombreado y profundidad</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">RL·03</span><p>Sombreado en degradado, volumen y profundidad. Exige sesiones más largas y referencias claras.</p></div>
+        </div>
+      </div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">TR·04</span><span class="style-row__name">Tradicional</span><span class="style-row__where">Colores planos, contornos gruesos</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">TR·04</span><p>Contornos gruesos, paleta de color plana y saturada. Estilo clásico, muy legible a distancia.</p></div>
+        </div>
+      </div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">LT·05</span><span class="style-row__name">Lettering</span><span class="style-row__where">Tipografía y caligrafía a medida</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">LT·05</span><p>Composición tipográfica hecha a medida: frases, nombres, caligrafía personalizada.</p></div>
+        </div>
+      </div>
+      <div class="style-row prox flip-card" role="button" tabindex="0" aria-pressed="false">
+        <div class="flip-inner">
+          <div class="flip-face flip-face--front"><span class="style-row__code">GE·06</span><span class="style-row__name">Geométrico</span><span class="style-row__where">Patrones y simetría construida</span></div>
+          <div class="flip-face flip-face--back"><span class="style-row__code">GE·06</span><p>Patrones construidos con regla y compás: simetría, repetición, figuras geométricas puras.</p></div>
+        </div>
+      </div>
     </div>
     <p class="styles__note">¿Tienes un estilo distinto en mente? Escríbenos y lo platicamos.</p>
   </div>
@@ -219,6 +280,23 @@
       <div class="step"><span class="step__num">03</span><h3>Diseño</h3><p>Se prepara el boceto y se ajusta contigo antes de tatuar.</p></div>
       <div class="step"><span class="step__num">04</span><h3>Sesión</h3><p>Se realiza el tatuaje con materiales estériles y de calidad.</p></div>
       <div class="step"><span class="step__num">05</span><h3>Cuidados</h3><p>Se entregan indicaciones de cuidado posterior detalladas.</p></div>
+    </div>
+
+    <div class="car" id="process-car">
+      <div class="car__viewport" id="process-car-vp" tabindex="0" aria-label="Pasos del proceso, desliza para navegar">
+        <div class="car__track" id="process-car-track">
+          <div class="car-slide step"><span class="step__num">01</span><h3>Contacto inicial</h3><p>Escribes contándonos tu idea y disponibilidad.</p></div>
+          <div class="car-slide step"><span class="step__num">02</span><h3>Consulta</h3><p>Platicamos la idea, referencias y ubicación en el cuerpo.</p></div>
+          <div class="car-slide step"><span class="step__num">03</span><h3>Diseño</h3><p>Se prepara el boceto y se ajusta contigo antes de tatuar.</p></div>
+          <div class="car-slide step"><span class="step__num">04</span><h3>Sesión</h3><p>Se realiza el tatuaje con materiales estériles y de calidad.</p></div>
+          <div class="car-slide step"><span class="step__num">05</span><h3>Cuidados</h3><p>Se entregan indicaciones de cuidado posterior detalladas.</p></div>
+        </div>
+      </div>
+      <div class="car__controls">
+        <button class="car__btn press" id="process-car-prev" type="button" aria-label="Paso anterior">←</button>
+        <div class="car__dots" id="process-car-dots"></div>
+        <button class="car__btn press" id="process-car-next" type="button" aria-label="Paso siguiente">→</button>
+      </div>
     </div>
   </div>
 </section>

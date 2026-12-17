@@ -4,6 +4,12 @@ import { initRipple } from './effects/ripple.js';
 import { initPress } from './effects/press.js';
 import { expandable } from './effects/expand.js';
 import { touchTilt } from './effects/touch-tilt.js';
+import { spotlight } from './effects/spotlight.js';
+import { swipeDeck } from './effects/swipe.js';
+import { carousel } from './effects/carousel.js';
+import { touchField } from './effects/touch-field.js';
+import { flip } from './effects/flip.js';
+import { dynamicLight } from './effects/light.js';
 import { $, $$ } from './core/dom.js';
 
 /* ---------- global delegated effects ---------- */
@@ -18,15 +24,45 @@ if (navEl) {
   onScroll();
 }
 
-/* ---------- about: ID card drag-tilt ---------- */
+/* ---------- hero: CU·05 spotlight + TC·08 ambient touch field ---------- */
+const heroEl = $('.hero');
+let heroSpotlight = null;
+if (heroEl) heroSpotlight = spotlight(heroEl, { idle: true });
+const heroField = $('#hero-field');
+if (heroField) touchField(heroField, { surface: heroEl || heroField, radius: 110 });
+
+/* ---------- hero floating glyphs: CD·11 dynamic lighting, shared spotlight source ---------- */
+if (heroEl && heroSpotlight) dynamicLight(heroEl, { items: '.hero__float.lit', source: heroSpotlight });
+
+/* ---------- about: ID card drag-tilt (TC·04) ---------- */
 const idStage = $('#idcard-stage');
 const idCard = $('#idcard');
 if (idStage && idCard) touchTilt(idStage, idCard, { max: 16 });
 
-/* ---------- portfolio: tilt on each card ---------- */
+/* ---------- portfolio: tilt on each card (CD·01 + CD·07 depth) ---------- */
 $$('.pcard').forEach((card) => tilt(card, { max: 9, scale: 1.03 }));
 
-/* ---------- style rows + socials: proximity glow ---------- */
+/* ---------- portfolio: TC·05 swipe deck "vista rápida" ---------- */
+const swipeStack = $('#swipe-stack');
+if (swipeStack) {
+  const deck = swipeDeck(swipeStack, {});
+  $('#swipe-next')?.addEventListener('click', () => deck.next());
+  $('#swipe-prev')?.addEventListener('click', () => deck.prev());
+}
+
+/* ---------- proceso: TC·06 inertial carousel (mobile) ---------- */
+const procVp = $('#process-car-vp');
+if (procVp) {
+  carousel(procVp, {
+    track: $('#process-car-track'),
+    prev: $('#process-car-prev'),
+    next: $('#process-car-next'),
+    dots: $('#process-car-dots'),
+  });
+}
+
+/* ---------- estilos: CD·08 flip + proximity glow ---------- */
+$$('.flip-card').forEach((card) => flip(card));
 const stylesList = $('.styles-list');
 if (stylesList) proximity(stylesList, $$('.style-row', stylesList), { radius: 220 });
 const socialsList = $('.socials');
